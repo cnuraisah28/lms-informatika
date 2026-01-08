@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Pertemuan 1</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI'}
+body{background:#f4f6f8}
+.wrapper{display:flex;min-height:100vh}
+
+/* ACCORDION INDIKATOR */
+.accordion{
+  margin-bottom:20px;
+}
+.acc-item{
+  background:#f1f5f9;
+  border-radius:16px;
+  margin-bottom:10px;
+  overflow:hidden;
+}
+.acc-header{
+  padding:14px 18px;
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-weight:600;
+}
+.acc-header span{
+  transition:.3s;
+}
+.acc-content{
+  display:none;
+  padding:15px 18px;
+  background:#fff;
+  font-size:14px;
+  line-height:1.6;
+}
+.acc-item.active .acc-content{
+  display:block;
+}
+.acc-item.active .acc-header span{
+  transform:rotate(90deg);
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:220px;background:#1e3c72;color:#fff;padding:25px
+}
+.sidebar a{
+  display:block;color:#fff;text-decoration:none;
+  padding:10px;border-radius:10px;margin-top:8px
+}
+.sidebar a:hover{background:#2a5298}
+
+/* CONTENT */
+.content{flex:1;padding:40px}
+h1{color:#1e88e5}
+
+/* ABSENSI BUTTON */
+.absensi-global{margin:20px 0}
+.absen-btn{
+  background:#43a047;
+  color:#fff;border:none;
+  padding:10px 18px;
+  border-radius:20px;
+  font-size:14px;
+  cursor:pointer
+}
+
+/* CARD */
+.materi-card{
+  background:#fff;max-width:800px;
+  padding:35px;border-radius:24px;
+  box-shadow:0 15px 40px rgba(0,0,0,.1);
+  margin-bottom:30px
+}
+.indikator-title{color:#1e88e5;margin-bottom:15px}
+
+.materi-item{
+  background:#f9fafb;padding:20px;
+  border-radius:18px;margin-bottom:18px;
+  display:flex;justify-content:space-between;align-items:center
+}
+.materi-item a{
+  background:#1e88e5;color:#fff;
+  padding:10px 18px;border-radius:20px;
+  cursor:pointer;text-decoration:none
+}
+
+/* LOCK */
+.lock{opacity:.4;pointer-events:none}
+
+/* MODAL */
+.modal{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.45);
+  justify-content:center;align-items:center;
+  z-index:99
+}
+.modal-box{
+  background:#fff;padding:30px;
+  border-radius:20px;width:400px
+}
+.modal-box h3{margin-bottom:15px;color:#1e88e5}
+
+/* FORM */
+.modal-box input, select{
+  width:100%;padding:12px 15px;
+  border-radius:14px;border:1px solid #ddd;
+  margin-bottom:12px;font-size:14px
+}
+.modal-box button{
+  background:#1e88e5;color:#fff;
+  border:none;padding:10px 18px;
+  border-radius:20px;cursor:pointer
+}
+
+/* OPSI KUIS */
+.opsi div{
+  padding:12px 15px;
+  border:1px solid #ddd;
+  border-radius:14px;
+  margin-bottom:10px;
+  cursor:pointer;
+}
+.opsi div.active{
+  background:#e3f2fd;
+  border-color:#1e88e5;
+}
+.nav-bawah{
+  max-width:800px;
+  margin:50px auto 0;
+  text-align:right;
+}
+
+.btn-kembali{
+  display:inline-block;
+  background:#e0e7ff;
+  color:#1e3c72;
+  padding:12px 20px;
+  border-radius:20px;
+  text-decoration:none;
+  font-weight:600;
+  transition:.3s;
+}
+
+.btn-kembali:hover{
+  background:#c7d2fe;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<div class="sidebar">
+  <h2>INFORMATIKA</h2>
+  <a href="index.html">Home</a>
+  <a href="dashboard.html">dashboard</a>
+</div>
+
+<div class="content">
+
+<h1>Pertemuan 1</h1>
+<p>Informatika Kelas X – Semester Ganjil</p>
+
+<div class="absensi-global">
+ <button class="absen-btn" onclick="bukaAbsensi()">
+  Isi Absensi
+</button>
+
+</div>
+
+<div id="indikator1" class="materi-card">
+  <h3 class="indikator-title">Indikator 1 - Konsep & Simbol Dasar Flowchart</h3>
+  <div class="accordion">
+  <div class="acc-item">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      Deskripsi Materi <span>▶</span>
+    </div>
+    <div class="acc-content">
+      Flowchart atau diagram alir merupakan representasi visual dari langkah-langkah penyelesaian suatu masalah atau proses menggunakan simbol-simbol tertentu. Pada materi ini, peserta didik mempelajari konsep dasar flowchart serta mengenal berbagai simbol flowchart seperti terminator, proses, input/output, decision, flowline, dan connector. Flowchart membantu dalam memahami alur logika sebelum diterjemahkan ke dalam bentuk algoritma atau program.
+    </div>
+  </div>
+
+  <div class="acc-item">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      Tujuan Pembelajaran <span>▶</span>
+    </div>
+    <div class="acc-content">
+        Setelah mempelajari materi ini, peserta didik diharapkan mampu:<br>
+      1. Menjelaskan pengertian flowchart<br>
+      2. Mengidentifikasi simbol-simbol dasar flowchart<br>
+      3. Menjelaskan fungsi masing-masing simbol flowchart
+    </div>
+  </div>
+
+  <div class="acc-item">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      Capaian Pembelajaran <span>▶</span>
+    </div>
+    <div class="acc-content">
+      Peserta didik mampu menjelaskan konsep flowchart dan mengidentifikasi penggunaan simbol-simbol dasar flowchart secara tepat sesuai dengan fungsinya.
+    </div>
+  </div>
+</div>
+
+  <div class="materi-item"><h3>📄 Materi</h3><a href="383340009-Materi-Flow-Chart (4).ppt">Buka</a></div>
+  <div class="materi-item"><h3>🎥 Video</h3><a href="https://youtu.be/887gWkND5Ks?feature=shared">Tonton</a></div>
+  <div class="materi-item"><h3>📝 Kuis</h3><a onclick="mulaiKuis(1)">Kerjakan</a></div>
+</div>
+
+<div id="indikator2" class="materi-card lock">
+  <h3 class="indikator-title">Indikator 2 - Berpikir Komputasional</h3>
+  <div class="accordion">
+  <div class="acc-item">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      Deskripsi Materi <span>▶</span>
+    </div>
+    <div class="acc-content">
+      Berpikir komputasional adalah cara berpikir sistematis dan terstruktur untuk menyelesaikan suatu masalah dengan langkah-langkah yang logis. Dalam materi ini, peserta didik mempelajari bagaimana memecah masalah besar menjadi bagian kecil (dekomposisi), mengenali pola, melakukan abstraksi, serta menyusun algoritma sebagai solusi. Berpikir komputasional membantu peserta didik dalam menyelesaikan permasalahan sehari-hari secara efektif dan efisien.
+    </div>
+  </div>
+
+  <div class="acc-item">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      Tujuan Pembelajaran <span>▶</span>
+    </div>
+    <div class="acc-content">
+      Setelah mempelajari materi ini, peserta didik diharapkan mampu:<br>
+      1. Memahami konsep dasar berpikir komputasional<br>
+      2. Menjelaskan tahapan berpikir komputasional<br>
+      3. Menerapkan berpikir komputasional dalam penyelesaian masalah sederhana
+    </div>
+  </div>
+
+  <div class="acc-item">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      Capaian Pembelajaran <span>▶</span>
+    </div>
+    <div class="acc-content">
+      Peserta didik mampu menerapkan konsep berpikir komputasional (dekomposisi, pengenalan pola, abstraksi, dan algoritma) untuk menyelesaikan permasalahan kontekstual secara logis dan sistematis.
+    </div>
+  </div>
+</div>
+
+  <div class="materi-item"><h3>📄 Materi</h3><a href="Berpikir Komputasional Presentasi Kuning Ilustratif_20251210_084132_0000.pdf">Buka</a></div>
+  <div class="materi-item"><h3>🎥 Video</h3><a href="https://youtu.be/rQxLZkvGAe8?si=tmOM1BkHtHfBfA4l">Tonton</a></div>
+  <div class="materi-item"><h3>📝 Kuis</h3><a onclick="mulaiKuis(2)">Kerjakan</a></div>
+</div>
+
+<div id="indikator3" class="materi-card lock">
+  <h3 class="indikator-title">Indikator 3 - Flowchart Percabangan</h3>
+  <div class="accordion">
+  <div class="acc-item">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      Deskripsi Materi <span>▶</span>
+    </div>
+    <div class="acc-content">
+      Flowchart percabangan adalah flowchart yang memiliki lebih dari satu alur berdasarkan suatu kondisi atau keputusan. Materi ini membahas penggunaan simbol decision (belah ketupat) untuk menentukan percabangan alur logika berdasarkan kondisi tertentu, seperti “Ya” atau “Tidak”. Flowchart percabangan sering digunakan dalam pemrograman untuk menggambarkan logika percabangan IF–ELSE dalam kehidupan sehari-hari maupun dalam algoritma.
+    </div>
+  </div>
+
+  <div class="acc-item">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      Tujuan Pembelajaran <span>▶</span>
+    </div>
+    <div class="acc-content">
+     Setelah mempelajari materi ini, peserta didik diharapkan mampu:<br>
+      1. Memahami konsep flowchart percabangan<br>
+      2. Menjelaskan fungsi simbol decision dalam flowchart<br>
+      3. Membuat flowchart percabangan berdasarkan studi kasus sederhana
+    </div>
+  </div>
+  
+
+  <div class="acc-item">
+    <div class="acc-header" onclick="toggleAcc(this)">
+      Capaian Pembelajaran <span>▶</span>
+    </div>
+    <div class="acc-content">
+      Peserta didik mampu menyusun flowchart percabangan menggunakan simbol decision untuk menggambarkan pengambilan keputusan berdasarkan kondisi tertentu secara logis dan runtut.
+    </div>
+  </div>
+</div>
+
+  <div class="materi-item"><h3>📄 Materi</h3><a href="383340009-Materi-Flow-Chart (4).ppt">Buka</a></div>
+  <div class="materi-item"><h3>🎥 Video</h3><a href="https://youtu.be/HKnyP_N_KMU?feature=shared">Tonton</a></div>
+  <div class="materi-item"><h3>📝 Kuis</h3><a onclick="mulaiKuis(3)">Kerjakan</a></div>
+</div>
+<!-- TOMBOL KEMBALI KE PILIHAN SEMESTER -->
+<div class="nav-bawah">
+  <a href="semester.html" class="btn-kembali">
+    Kembali
+  </a>
+</div>
+</div>
+</div>
+
+
+<!-- MODAL ABSENSI -->
+<div id="modalAbsensi" class="modal">
+  <div class="modal-box">
+    <h3>Absensi Pertemuan 1</h3>
+    <input id="absenNama" readonly>
+<input id="absenKelas" readonly>
+
+<select id="absenStatus">
+  <option>Hadir</option>
+  <option>Sakit</option>
+  <option>Izin</option>
+</select>
+
+    <button onclick="simpanAbsen()">Simpan</button>
+  </div>
+</div>
+
+<!-- MODAL NOTIF ABSENSI -->
+<div id="modalAbsenOk" class="modal">
+  <div class="modal-box" style="text-align:center">
+    <h3>✅ Absensi Berhasil</h3>
+    <p>Terima kasih sudah mengisi absensi</p>
+    <button onclick="modalAbsenOk.style.display='none'">Tutup</button>
+  </div>
+</div>
+
+<!-- MODAL KUIS -->
+<div id="modalKuis" class="modal">
+  <div class="modal-box">
+    <h3 id="soal"></h3>
+    <div id="opsi" class="opsi"></div>
+    <button id="btnNext" onclick="nextSoal()">Next</button>
+    <button id="btnSelesai" onclick="selesaiKuis()" style="display:none">Selesai</button>
+  </div>
+</div>
+
+<!-- MODAL HASIL -->
+<div id="modalHasil" class="modal">
+  <div class="modal-box" style="text-align:center">
+    <h2 id="judulHasil"></h2>
+    <p id="teksHasil"></p>
+    <button onclick="modalHasil.style.display='none'">Tutup</button>
+  </div>
+</div>
+
+<script>
+const kuisData = {
+  1: [
+    {
+      q: "Dalam sebuah flowchart, simbol oval selalu diletakkan di awal dan akhir proses. Alasan penggunaan simbol tersebut adalah karena …",
+      o: [
+        "Menunjukkan proses perhitungan",
+        "Menunjukkan awal dan akhir alur logika",
+        "Menyimpan data sementara"
+      ],
+      a: 1
+    },
+    {
+      q: "Simbol jajar genjang dalam flowchart digunakan untuk …",
+      o: [
+        "Menampilkan input atau output",
+        "Menyatakan keputusan",
+        "Mengakhiri program"
+      ],
+      a: 0
+    },
+    {
+      q: "Jika dalam flowchart terdapat kondisi “Apakah nilai ≥ 75?”, maka simbol yang digunakan adalah …",
+      o: [
+        "Persegi panjang",
+        "Belah ketupat",
+        "Oval"
+      ],
+      a: 1
+    },
+    {
+      q: "Simbol yang digunakan untuk menghubungkan flowchart antar halaman disebut …",
+      o: [
+        "Flowline",
+        "Connector",
+        "Process"
+      ],
+      a: 1
+    },
+    {
+      q: "Langkah perhitungan seperti “total = harga × jumlah” dalam flowchart menggunakan simbol …",
+      o: [
+        "Persegi panjang",
+        "Jajar genjang",
+        "Oval"
+      ],
+      a: 0
+    },
+    {
+      q: "Fungsi utama flowchart adalah …",
+      o: [
+        "Menyimpan data",
+        "Menjelaskan alur logika suatu proses",
+        "Menjalankan program"
+      ],
+      a: 1
+    },
+    {
+      q: "Simbol panah (flowline) pada flowchart berfungsi untuk …",
+      o: [
+        "Menunjukkan arah alur proses",
+        "Menyatakan keputusan",
+        "Mengakhiri program"
+      ],
+      a: 0
+    }
+  ],
+
+  2: [
+    {
+      q: "Apa yang dimaksud dengan berpikir komputasional?",
+      o: [
+        "Cara berpikir cepat tanpa aturan",
+        "Cara berpikir terstruktur untuk menyelesaikan masalah",
+        "Cara berpikir menggunakan mesin komputer saja"
+      ],
+      a: 1
+    },
+    {
+      q: "Contoh data numerik?",
+      o: ["Nama", "Umur", "Alamat"],
+      a: 1
+    },
+    {
+      q: "Pengolahan data bertujuan untuk?",
+      o: ["Menghapus", "Menghasilkan informasi", "Menyimpan"],
+      a: 1
+    },
+    {
+      q: "Spreadsheet digunakan untuk?",
+      o: ["Mengetik", "Mengolah data", "Browsing"],
+      a: 1
+    },
+    {
+      q: "Grafik berfungsi untuk?",
+      o: ["Menghias", "Visualisasi data", "Editing"],
+      a: 1
+    },
+    {
+      q: "Contoh input data?",
+      o: ["Mouse", "Monitor", "Speaker"],
+      a: 0
+    },
+    {
+      q: "Data kualitatif berupa?",
+      o: ["Angka", "Kategori", "Rumus"],
+      a: 1
+    }
+  ],
+
+  3: [
+    {
+      q: "Algoritma adalah?",
+      o: ["Langkah logis", "Aplikasi", "Perangkat"],
+      a: 0
+    },
+    {
+      q: "Flowchart digunakan untuk?",
+      o: ["Menggambar", "Menyusun algoritma", "Desain"],
+      a: 1
+    },
+    {
+      q: "Simbol terminator berarti?",
+      o: ["Proses", "Mulai/Selesai", "Input"],
+      a: 1
+    },
+    {
+      q: "Simbol decision berbentuk?",
+      o: ["Oval", "Belah ketupat", "Persegi"],
+      a: 1
+    },
+    {
+      q: "Logika IF digunakan untuk?",
+      o: ["Perulangan", "Percabangan", "Input"],
+      a: 1
+    },
+    {
+      q: "Urutan langkah disebut?",
+      o: ["Random", "Algoritma", "Output"],
+      a: 1
+    },
+    {
+      q: "Output adalah?",
+      o: ["Masukan", "Hasil", "Proses"],
+      a: 1
+    }
+  ]
+};
+
+let idx=0, skor=0, aktif=1, pilih=null;
+let kuis=[];
+
+function simpanAbsen(){
+  modalAbsensi.style.display='none';
+  modalAbsenOk.style.display='flex';
+}
+
+function mulaiKuis(i){
+  aktif = i;
+  kuis = kuisData[i];
+  idx = 0;
+  skor = 0;
+  modalKuis.style.display='flex';
+  tampilSoal();
+}
+
+function tampilSoal(){
+  soal.innerText = kuis[idx].q;
+  opsi.innerHTML="";
+  pilih=null;
+
+  kuis[idx].o.forEach((t,i)=>{
+    let d=document.createElement("div");
+    d.innerText=t;
+    d.onclick=()=>{
+      pilih=i;
+      document.querySelectorAll(".opsi div").forEach(x=>x.classList.remove("active"));
+      d.classList.add("active");
+    };
+    opsi.appendChild(d);
+  });
+
+  btnNext.style.display = idx < kuis.length-1 ? "block":"none";
+  btnSelesai.style.display = idx === kuis.length-1 ? "block":"none";
+}
+
+function nextSoal(){
+  if(pilih===null) return alert("Pilih jawaban dulu");
+  if(pilih===kuis[idx].a) skor++;
+  idx++;
+  tampilSoal();
+}
+
+function selesaiKuis(){
+  if(pilih === kuis[idx].a) skor++;
+
+  // simpan nilai & status
+  localStorage.setItem("nilai_kuis_" + aktif, skor);
+
+  if(skor >= 6){
+    localStorage.setItem("lulus_" + aktif, "true");
+  }
+
+  modalKuis.style.display='none';
+  modalHasil.style.display='flex';
+
+  if(skor >= 6){
+    judulHasil.innerText="🎉 Lulus!";
+    teksHasil.innerHTML=`Jawaban benar ${skor}/7`;
+
+    if(aktif === 1) indikator2.classList.remove("lock");
+    if(aktif === 2) indikator3.classList.remove("lock");
+  } else {
+    judulHasil.innerText="😔 Belum Lulus";
+    teksHasil.innerHTML=`Jawaban benar ${skor}/7`;
+  }
+}
+function toggleAcc(el){
+  const parent = el.parentElement.parentElement;
+  parent.querySelectorAll(".acc-item").forEach(i=>{
+    if(i !== el.parentElement) i.classList.remove("active");
+  });
+  el.parentElement.classList.toggle("active");
+}
+
+function cekStatusKuis(){
+  for(let i=1;i<=3;i++){
+    if(localStorage.getItem("kuis_lulus_"+i)){
+      const indikator = document.getElementById("indikator"+i);
+      const btnKuis = indikator.querySelector("a[onclick^='mulaiKuis']");
+      btnKuis.innerText = "Selesai";
+      btnKuis.style.background = "#9e9e9e";
+      btnKuis.style.cursor = "not-allowed";
+      btnKuis.onclick = null;
+    }
+  }
+}
+function bukaAbsensi(){
+  // ambil data login
+  absenNama.value = localStorage.getItem("nama_siswa");
+  absenKelas.value = localStorage.getItem("kelas_siswa");
+
+  modalAbsensi.style.display = "flex";
+}
+
+function simpanAbsen(){
+  const dataAbsen = {
+    nama: absenNama.value,
+    kelas: absenKelas.value,
+    status: absenStatus.value,
+    waktu: new Date().toLocaleString()
+  };
+
+  // simpan absensi
+  localStorage.setItem("absen_pertemuan_1", JSON.stringify(dataAbsen));
+
+  modalAbsensi.style.display = "none";
+  modalAbsenOk.style.display = "flex";
+}
+
+window.onload = function(){
+  if(localStorage.getItem("lulus_1") === "true"){
+    indikator2.classList.remove("lock");
+  }
+
+  if(localStorage.getItem("lulus_2") === "true"){
+    indikator3.classList.remove("lock");
+  }
+};
+
+</script>
+
+
+</body>
+</html>

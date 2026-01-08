@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard Kelas | LMS Informatika</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', Tahoma, sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:#f1f4f9;
+  display:flex;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+  width:220px;background:#1e3c72;color:#fff;padding:25px
+}
+.sidebar a{
+  display:block;color:#fff;text-decoration:none;
+  padding:10px;border-radius:10px;margin-top:8px
+}
+.sidebar a:hover{background:#2a5298}
+
+/* ===== MAIN ===== */
+.main{
+  flex:1;
+  padding:40px;
+}
+
+.header{
+  margin-bottom:30px;
+}
+
+.header h1{
+  color:#1e3c72;
+  font-size:28px;
+}
+
+.header p{
+  color:#555;
+  font-size:14px;
+}
+
+/* ===== KELAS ===== */
+.class-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;
+}
+
+.class-card{
+  background:#fff;
+  padding:25px;
+  border-radius:14px;
+  text-align:center;
+  box-shadow:0 8px 20px rgba(0,0,0,.08);
+  transition:.3s;
+}
+
+.class-card:hover{
+  transform:translateY(-5px);
+}
+
+.class-card span{
+  font-size:36px;
+  display:block;
+  margin-bottom:10px;
+}
+
+/* ===== LINK KELAS (BISA DIKLIK) ===== */
+.class-link{
+  display:inline-block;
+  margin-top:10px;
+  padding:8px 18px;
+  border-radius:20px;
+  background:#e3f2fd;
+  color:#1e3c72;
+  font-weight:600;
+  text-decoration:none;
+  transition:.3s;
+}
+
+.class-link:hover{
+  background:#1e3c72;
+  color:#fff;
+}
+
+.class-card p{
+  font-size:13px;
+  color:#666;
+  margin-top:8px;
+}
+
+/* ===== LOGOUT ===== */
+.logout{
+  margin-top:40px;
+}
+
+.logout a{
+  text-decoration:none;
+  color:#1e3c72;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== SIDEBAR ===== -->
+<div class="sidebar">
+  <h2>INFORMATIKA</h2>
+  <a href="index.html">Home</a>
+  <a href="dashboard.html">dashboard</a>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="main">
+  <div class="header">
+    <h1>Dashboard Kelas</h1>
+    <p>Pilih kelas untuk melanjutkan pembelajaran Informatika</p>
+  </div>
+
+  <div class="class-grid">
+
+    <div class="class-card">
+      <span>🏫</span>
+      <a href="semester.html" class="class-link">Kelas X</a>
+      <p>Informatika Kelas X</p>
+    </div>
+
+    <div class="class-card">
+      <span>🏫</span>
+      <a href="semester.html" class="class-link">Kelas XI</a>
+      <p>Informatika Kelas XI</p>
+    </div>
+
+    <div class="class-card">
+      <span>🏫</span>
+      <a href="semester.html" class="class-link">Kelas XII</a>
+      <p>Informatika Kelas XII</p>
+    </div>
+
+  </div>
+
+  <div class="logout">
+    <a href="login.html">← Logout</a>
+  </div>
+</div>
+
+</body>
+</html>
+<script>
+if(localStorage.getItem("login") !== "true"){
+  window.location.href = "login.html"; // redirect ke login kalau belum login
+}
+</script>

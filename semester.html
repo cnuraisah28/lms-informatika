@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Pilih Semester | LMS Informatika</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', Tahoma, sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:#f4f6f8;
+  display:flex;
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:220px;background:#1e3c72;color:#fff;padding:25px
+}
+.sidebar a{
+  display:block;color:#fff;text-decoration:none;
+  padding:10px;border-radius:10px;margin-top:8px
+}
+.sidebar a:hover{background:#2a5298}
+
+/* ===== MAIN ===== */
+.main{
+  flex:1;
+  padding:40px;
+}
+
+.header{
+  margin-bottom:30px;
+}
+
+.header h1{
+  color:#1e3c72;
+  font-size:28px;
+}
+
+/* ===== SEMESTER ===== */
+.semester-grid{
+  display:flex;
+  flex-direction:column;
+  gap:30px;
+}
+
+.semester-card{
+  background:#fff;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.semester-card h3{
+  color:#1e88e5;
+  font-size:24px;
+  margin-bottom:10px;
+}
+
+.semester-card p{
+  color:#555;
+  margin-bottom:20px;
+}
+
+/* ===== PERTEMUAN ===== */
+.pertemuan{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.pertemuan button{
+  background:#e3f2fd;
+  border:none;
+  padding:12px;
+  border-radius:12px;
+  cursor:pointer;
+  font-size:14px;
+  transition:.3s;
+}
+
+.pertemuan button:hover{
+  background:#bbdefb;
+}
+.pertemuan button.disabled{
+  background:#eeeeee;
+  color:#999;
+  cursor:not-allowed;
+  pointer-events:none;
+}
+
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .pertemuan{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== SIDEBAR ===== -->
+<div class="sidebar">
+  <h2>INFORMATIKA</h2>
+  <a href="index.html">Home</a>
+  <a href="dashboard.html">dashboard</a>
+</div>
+
+<!-- ===== MAIN ===== -->
+<div class="main">
+  <div class="header">
+    <h1>Pilih Semester</h1>
+    <p>Silakan pilih semester dan pertemuan</p>
+  </div>
+
+  <div class="semester-grid">
+
+    <!-- SEMESTER GANJIL -->
+    <div class="semester-card">
+      <h3>Semester Ganjil</h3>
+      <p>Jumlah pertemuan: 6</p>
+
+      <div class="pertemuan">
+  <button onclick="bukaPertemuan(1)">Pertemuan 1</button>
+  <button class="disabled">Pertemuan 2</button>
+  <button class="disabled">Pertemuan 3</button>
+  <button class="disabled">Pertemuan 4</button>
+  <button class="disabled">Pertemuan 5</button>
+  <button class="disabled">Pertemuan 6</button>
+</div>
+
+    </div>
+
+    <!-- SEMESTER GENAP -->
+    <div class="semester-card">
+      <h3>Semester Genap</h3>
+      <p>Jumlah pertemuan: 6</p>
+
+      <div class="pertemuan">
+  <button class="disabled">Pertemuan 1</button>
+  <button class="disabled">Pertemuan 2</button>
+  <button class="disabled">Pertemuan 3</button>
+  <button class="disabled">Pertemuan 4</button>
+  <button class="disabled">Pertemuan 5</button>
+  <button class="disabled">Pertemuan 6</button>
+</div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+function bukaPertemuan(no){
+  if(no === 1){
+    window.location.href = "pertemuan.html";
+  }
+}
+</script>
+
+
+</body>
+</html>
